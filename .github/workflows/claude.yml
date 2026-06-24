@@ -30,13 +30,10 @@ jobs:
         with:
           fetch-depth: 1
 
-                  
       - name: Project Setup
         run: |
-              npm run setup
-              npm run dev:daemon  
-
-
+          npm run setup
+          npm run dev:daemon
 
       - name: Run Claude Code
         id: claude
@@ -52,21 +49,21 @@ jobs:
              set of tools to launch a browser and interact with the app.
 
 
-  mcp_config: |
-    {
-    "mcpServers": {
-      "playwright": {
-        "command": "npx",
-        "args": [
-          "@playwright/mcp@latest",
-          "--allowed-origins",
-          "localhost:3000;cdn.tailwindcss.com;esm.sh"
-        ]
-      }
-    }
-  }
+          mcp_config: |
+            {
+              "mcpServers": {
+                "playwright": {
+                  "command": "npx",
+                  "args": [
+                    "@playwright/mcp@latest",
+                    "--allowed-origins",
+                    "localhost:3000;cdn.tailwindcss.com;esm.sh"
+                  ]
+                }
+              }
+            }
 
-allowed_tools: "Bash(npm:*),Bash(sqlite3:*),mcp__playwright__browser_snapshot,mcp__playwright__browser_click,..."
+          allowed_tools: "Bash(npm:*),Bash(sqlite3:*),mcp__playwright__browser_snapshot,mcp__playwright__browser_click,..."
 
           # Optional: Customize the trigger phrase (default: @claude)
           # trigger_phrase: "/claude"
